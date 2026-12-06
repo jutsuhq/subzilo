@@ -1,0 +1,57 @@
+name: Subzilo
+options:
+  bundleIdPrefix: com.subzilo
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  xcodeVersion: "27.2"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_LANGUAGE: en
+    DEVELOPMENT_TEAM: 8LNR79SMU8
+packages:
+  WhisperKit:
+    url: https://github.com/argmaxinc/argmax-oss-swift
+    from: 1.1.1
+targets:
+  Subzilo:
+    type: application
+    platform: iOS
+    sources:
+      - path: Subzilo
+        excludes:
+          - Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.subzilo.app
+        INFOPLIST_FILE: Subzilo/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - package: WhisperKit
+        product: WhisperKit
+  SubziloTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [SubziloTests]
+    dependencies:
+      - target: Subzilo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.subzilo.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Subzilo:
+    build:
+      targets:
+        Subzilo: all
+        SubziloTests: [test]
+    test:
+      targets:
+        - SubziloTests

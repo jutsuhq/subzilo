@@ -1,0 +1,121 @@
+{
+  "language": "en",
+  "phrases": [
+    {
+      "words": [
+        {
+          "text": "Pick",
+          "startMs": 0,
+          "endMs": 232
+        },
+        {
+          "text": "a",
+          "startMs": 232,
+          "endMs": 349
+        },
+        {
+          "text": "clip.",
+          "startMs": 349,
+          "endMs": 620
+        }
+      ]
+    },
+    {
+      "words": [
+        {
+          "text": "Every",
+          "startMs": 1440,
+          "endMs": 1757
+        },
+        {
+          "text": "word",
+          "startMs": 1757,
+          "endMs": 2028
+        },
+        {
+          "text": "lands",
+          "startMs": 2028,
+          "endMs": 2345
+        },
+        {
+          "text": "right",
+          "startMs": 2345,
+          "endMs": 2662
+        },
+        {
+          "text": "on",
+          "startMs": 2662,
+          "endMs": 2843
+        },
+        {
+          "text": "time.",
+          "startMs": 2843,
+          "endMs": 3160
+        }
+      ]
+    },
+    {
+      "words": [
+        {
+          "text": "Captions",
+          "startMs": 3950,
+          "endMs": 4394
+        },
+        {
+          "text": "stay",
+          "startMs": 4394,
+          "endMs": 4661
+        },
+        {
+          "text": "on",
+          "startMs": 4661,
+          "endMs": 4838
+        },
+        {
+          "text": "your",
+          "startMs": 4838,
+          "endMs": 5105
+        },
+        {
+          "text": "phone.",
+          "startMs": 5105,
+          "endMs": 5460
+        }
+      ]
+    },
+    {
+      "words": [
+        {
+          "text": "No",
+          "startMs": 6230,
+          "endMs": 6480
+        },
+        {
+          "text": "upload,",
+          "startMs": 6480,
+          "endMs": 7044
+        },
+        {
+          "text": "no",
+          "startMs": 7044,
+          "endMs": 7295
+        },
+        {
+          "text": "watermark,",
+          "startMs": 7295,
+          "endMs": 8046
+        },
+        {
+          "text": "no",
+          "startMs": 8046,
+          "endMs": 8296
+        },
+        {
+          "text": "limits.",
+          "startMs": 8296,
+          "endMs": 8860
+        }
+      ]
+    }
+  ]
+}
