@@ -2,11 +2,11 @@
 
 ![Subzilo](docs/assets/hero-banner.jpg)
 
-**Subzilo is a free, open-source auto captions app for iPhone.** It transcribes your video on device with Whisper, times every word to your voice and burns animated captions into a 9:16 video up to 4K. No watermark, no account, no upload, no minute limits.
+**Subzilo is a free, open-source auto captions app and subtitle generator for iPhone.** It transcribes your video on device with Whisper, times every word to your voice and burns animated captions into a 9:16 video up to 4K. No watermark, no account, no upload, no minute limits.
 
 [![Download on the App Store](https://img.shields.io/badge/App%20Store-Download-a3e635?style=for-the-badge&logo=apple&logoColor=black)](https://apps.apple.com/app/id6843301688)
 
-[Quick start](#quick-start) · [Features](#what-it-does) · [Privacy](#privacy) · [Build from source](#build-from-source)
+[Quick start](#quick-start) · [Screenshots](#screenshots) · [Features](#what-it-does) · [FAQ](#faq) · [Build from source](#build-from-source)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-iOS%2017%2B-000000?logo=apple&logoColor=white)](#at-a-glance)
@@ -33,16 +33,26 @@
 
 ## Screenshots
 
+Real screens from the app, running on an iPhone simulator.
+
 <table>
   <tr>
-    <td><img src="docs/assets/screen-1-auto-captions.jpg" alt="Subtitles appear automatically: the editor with word-timed captions over a talking-head clip" width="260"></td>
-    <td><img src="docs/assets/screen-2-styles.jpg" alt="Viral caption styles in one tap: the style presets" width="260"></td>
-    <td><img src="docs/assets/screen-3-custom-style.jpg" alt="Design your own caption style: font, colors, highlight and effects" width="260"></td>
+    <td align="center" width="25%"><img src="docs/assets/ui-01-onboarding.jpg" alt="Subzilo onboarding: auto captions app for iPhone that styles subtitles for Reels, Shorts and TikTok" width="200"><br><sub><b>Onboarding.</b> One clip in, a finished video out.</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/ui-02-onboarding-2.jpg" alt="Subzilo feature list: edit words, trim the clip, add text, on-device processing, SRT export" width="200"><br><sub><b>What you get.</b> Word timing, 11 styles, 9:16 framing.</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/ui-03-home.jpg" alt="Subzilo home screen with saved caption projects stored on the iPhone" width="200"><br><sub><b>Projects.</b> Kept on the phone, re-export any time.</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/ui-04-transcribing.jpg" alt="On-device Whisper speech-to-text transcribing a video offline" width="200"><br><sub><b>Transcribing.</b> Whisper runs on device, offline.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/assets/screen-4-export-4k.jpg" alt="Export in 4K with no watermark: the export sheet" width="260"></td>
-    <td><img src="docs/assets/screen-5-edit-words.jpg" alt="Fix any word and its timing: the word editor and timing scrubber" width="260"></td>
-    <td><img src="docs/assets/screen-6-offline.jpg" alt="Works offline, nothing uploaded: the model setup screen" width="260"></td>
+    <td align="center"><img src="docs/assets/ui-05-word-actions.jpg" alt="Word-by-word karaoke captions with a word menu to edit, retime, recolor, split or delete" width="200"><br><sub><b>Edit any word.</b> Text, timing, color, split, delete.</sub></td>
+    <td align="center"><img src="docs/assets/ui-06-timing.jpg" alt="Caption timing editor that moves a word's start and end in 50 ms steps" width="200"><br><sub><b>Timing.</b> Move a word's start and end in 50 ms steps.</sub></td>
+    <td align="center"><img src="docs/assets/ui-07-style.jpg" alt="Caption style editor with presets, 16 fonts, size and text colors" width="200"><br><sub><b>Style.</b> Presets, 16 fonts, size and colors.</sub></td>
+    <td align="center"><img src="docs/assets/ui-08-style-2.jpg" alt="Caption highlight, background, shadow, outline, glow, letter case and position settings" width="200"><br><sub><b>Fine-tune.</b> Highlight, background, effect, words on screen.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/ui-09-presets.jpg" alt="Animated caption presets: Hype, Punch, Neon, Comic, Story and Minimal" width="200"><br><sub><b>Presets.</b> Karaoke, Bold Box, Pop, Neon, Hype and more.</sub></td>
+    <td align="center"><img src="docs/assets/ui-10-trim.jpg" alt="Trim and split a video clip into segments on a waveform timeline" width="200"><br><sub><b>Trim.</b> Split at the playhead, delete what you don't need.</sub></td>
+    <td align="center"><img src="docs/assets/ui-11-safe.jpg" alt="Safe-zone guides that keep captions clear of Reels, Shorts and TikTok buttons" width="200"><br><sub><b>Safe zones.</b> Keep text clear of app buttons.</sub></td>
+    <td align="center"><img src="docs/assets/ui-12-export.jpg" alt="Export a 9:16 video with burned-in captions in 720p, 1080p or 4K plus an SRT subtitle file, no watermark" width="200"><br><sub><b>Export.</b> 720p to 4K, plus SRT, no watermark.</sub></td>
   </tr>
 </table>
 
@@ -81,6 +91,56 @@ Most caption apps upload your clip to a server, count your minutes and stamp a w
 - Videos, transcripts and projects stay in the app's own storage and are excluded from iCloud backup.
 - Saving to Photos uses the add-only permission: Subzilo can't read your library.
 - Found a vulnerability? Report it privately as described in [SECURITY.md](SECURITY.md).
+
+## FAQ
+
+### What is Subzilo?
+
+Subzilo is an iPhone app that adds animated, word-by-word captions to short vertical videos. It turns speech into text on the phone with OpenAI Whisper, then burns styled subtitles into a 9:16 video for Reels, Shorts or TikTok and can also save an SRT file.
+
+### Is Subzilo free?
+
+Yes. It is free on the App Store and open source under the MIT License. There is no subscription, no in-app purchase, no ads and no "Pro" export.
+
+### Does Subzilo add a watermark?
+
+No. Exported videos have no watermark at any resolution, including 4K.
+
+### Does Subzilo work offline?
+
+Yes. After the one-time model download, transcription, editing and export all run on the iPhone, in airplane mode too.
+
+### Is my video uploaded anywhere?
+
+No. Subzilo has no server and no account. The video, the transcript and the project stay in the app's own storage on your phone.
+
+### Which languages does it support?
+
+The Whisper models cover 99 languages, and the spoken language is detected automatically. Accuracy is best for widely spoken languages such as English, Spanish, German, French, Portuguese and Russian.
+
+### How accurate are the captions?
+
+Accuracy is that of OpenAI Whisper. **Lite** (Whisper base, 151 MB) is fast and good for clear speech. **Turbo** (Whisper large-v3 turbo, 631 MB) is slower and more accurate with accents, noise and fast talk. Any word can be fixed by hand, and its timing moved in 50 ms steps.
+
+### Can I export an SRT subtitle file?
+
+Yes. Turn on **SRT file** in the export sheet to get a standard `.srt` with phrase timings, ready for YouTube, Premiere Pro, DaVinci Resolve or Final Cut Pro. Turn off **Captions on video** to get a clean video plus the SRT.
+
+### Which caption styles are there?
+
+Eleven presets: Karaoke, Clean, Bold Box, Pop, Type, Punch, Hype, Neon, Comic, Story and Minimal. Each can be changed: 16 fonts, size, fill and highlight colors, highlight mode (color, box, pop, reveal), line or block background, shadow, outline or glow, letter case, position, and one to three words or a whole phrase on screen.
+
+### What video length and resolution does it support?
+
+Clips up to 3 minutes from Photos or Files. The output is a 9:16 H.264 MP4 at 720p, 1080p or 4K (2160 x 3840).
+
+### Which iPhones are supported?
+
+Any iPhone on iOS 17 or later. Whisper runs on the Neural Engine, so newer iPhones transcribe faster. Turbo needs more memory and suits recent models best.
+
+### Is there an Android or web version?
+
+No. Subzilo is iPhone only.
 
 ## Build from source
 
