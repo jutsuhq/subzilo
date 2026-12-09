@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 struct ExportSheet: View {
@@ -6,6 +7,7 @@ struct ExportSheet: View {
     var onDone: () -> Void
 
     @Environment(AppState.self) private var app
+    @Environment(\.requestReview) private var requestReview
 
     private enum Quality: String, CaseIterable, Identifiable {
         case hd = "720p"
@@ -168,6 +170,7 @@ struct ExportSheet: View {
             ShareSheet(items: shareItems) { completed in
                 if completed, let result = current {
                     app.markExported(result)
+                    askForReview()
                 }
             }
         }
@@ -272,9 +275,23 @@ struct ExportSheet: View {
                 saved = true
                 app.markExported(rendered)
                 app.toast("Saved to Photos")
+                askForReview()
             } catch {
                 self.error = error.localizedDescription
             }
+        }
+    }
+
+    /// Once per app version, right after the user got a finished video. StoreKit still decides whether to show it.
+    private func askForReview() {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        let key = "subzilo.reviewRequestedVersion"
+        guard UserDefaults.standard.string(forKey: key) != version else { return }
+        UserDefaults.standard.set(version, forKey: key)
+        Task {
+            // Lets the share sheet or the toast settle first, or the prompt can be dropped.
+            try? await Task.sleep(for: .seconds(1))
+            requestReview()
         }
     }
 
