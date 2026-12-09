@@ -6,7 +6,7 @@
 
 [![Download on the App Store](https://img.shields.io/badge/App%20Store-Download-a3e635?style=for-the-badge&logo=apple&logoColor=black)](https://apps.apple.com/app/id6843301688)
 
-[Quick start](#quick-start) · [Screenshots](#screenshots) · [Features](#what-it-does) · [FAQ](#faq) · [Build from source](#build-from-source)
+[Website](https://jutsustudio.com/subzilo/) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [Features](#what-it-does) · [FAQ](#faq) · [Build from source](#build-from-source)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-iOS%2017%2B-000000?logo=apple&logoColor=white)](#at-a-glance)
@@ -23,6 +23,7 @@
 | | |
 |---|---|
 | Platform | iPhone, iOS 17 or later |
+| Website | [jutsustudio.com/subzilo](https://jutsustudio.com/subzilo/) |
 | Price | Free. No subscription, no in-app purchases, no ads |
 | Speech recognition | On device: OpenAI Whisper through [WhisperKit](https://github.com/argmaxinc/WhisperKit) on the Neural Engine. 99 languages, detected automatically |
 | Models | **Lite** (Whisper base, 151 MB) or **Turbo** (Whisper large-v3 turbo, 631 MB), downloaded once from Hugging Face and checked by SHA-256 |
