@@ -94,6 +94,7 @@ actor SpeechEngine {
         clipURL: URL,
         durationMs: Int,
         folder: URL,
+        language: SpeechLanguage,
         progress: @escaping @Sendable (Double) -> Void
     ) async throws -> Transcript {
         try await prepare(folder: folder)
@@ -108,14 +109,14 @@ actor SpeechEngine {
         let options = DecodingOptions(
             verbose: false,
             task: .transcribe,
-            language: nil,
+            language: language.whisperCode,
             temperature: 0,
             temperatureIncrementOnFallback: 0.2,
             temperatureFallbackCount: 5,
             sampleLength: 224,
             topK: 5,
             usePrefillPrompt: true,
-            detectLanguage: true,
+            detectLanguage: language.whisperCode == nil,
             skipSpecialTokens: true,
             withoutTimestamps: false,
             wordTimestamps: true,
@@ -140,18 +141,19 @@ actor SpeechEngine {
         try Task.checkCancellation()
         guard !transcription.isEmpty else { throw SpeechError.noSpeech }
 
-        let language = transcription.first?.language ?? "en"
+        let detected = language == .auto ? transcription.first?.language ?? "en" : language.id
         let phrases = Self.buildPhrases(
             segments: transcription.flatMap(\.segments),
-            durationMs: durationMs
+            durationMs: durationMs,
+            language: language
         )
         guard !phrases.isEmpty else { throw SpeechError.noSpeech }
 
         progress(0.98)
-        return Transcript(language: language, phrases: phrases, waveform: waveform)
+        return Transcript(language: detected, phrases: phrases, waveform: waveform)
     }
 
-    private static func buildPhrases(segments: [TranscriptionSegment], durationMs: Int) -> [Phrase] {
+    private static func buildPhrases(segments: [TranscriptionSegment], durationMs: Int, language: SpeechLanguage) -> [Phrase] {
         var phrases: [Phrase] = []
         var current: [Word] = []
         var lastEnd = 0
@@ -178,7 +180,7 @@ actor SpeechEngine {
             }
 
             for (text, start, end) in rawWords {
-                let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                let clean = language.output(text.trimmingCharacters(in: .whitespacesAndNewlines))
                 // Int(_:) traps on NaN or infinity.
                 guard !clean.isEmpty, !clean.hasPrefix("<|"), start.isFinite, end.isFinite else { continue }
                 var startMs = min(max(0, Int((start * 1000).rounded())), durationMs)

@@ -167,4 +167,38 @@ final class SubziloTests: XCTestCase {
         let old = try JSONDecoder().decode(TextLayer.self, from: JSONEncoder().encode(TextLayer()))
         XCTAssertNil(old.rotation)
     }
+
+    func testRomanUrduFromDevanagari() {
+        XCTAssertEqual(
+            RomanUrdu.convert("आज हम आपको दिखाएंगे कि यह चीज़ कैसे बनती है।"),
+            "aaj ham aapko dikhaaenge ki yah cheez kaise banti hai."
+        )
+        XCTAssertEqual(RomanUrdu.convert("मेरा नाम अली है"), "mera naam ali hai")
+        XCTAssertEqual(RomanUrdu.convert("ख़ुश ख़याल"), "khush khayaal")
+    }
+
+    func testRomanUrduKeepsLatinWords() {
+        XCTAssertEqual(RomanUrdu.convert("इस video को share करें 2024"), "is video ko share karen 2024")
+    }
+
+    func testRomanUrduSitsNextToUrdu() {
+        let ids = SpeechLanguage.all.map(\.id)
+        XCTAssertEqual(ids.first, "auto")
+        XCTAssertEqual(ids.filter { $0 == "ur-Latn" }.count, 1)
+        let urdu = ids.firstIndex(of: "ur")!
+        XCTAssertEqual(ids[urdu + 1], "ur-Latn")
+    }
+
+    @MainActor
+    func testLiteHasNoRomanUrdu() {
+        let store = ModelStore()
+        let saved = (store.variantID, store.speechLanguage)
+        defer { store.select(saved.0); store.speechLanguage = saved.1 }
+        store.select("turbo")
+        XCTAssertTrue(store.speechLanguages.contains(.romanUrdu))
+        store.speechLanguage = .romanUrdu
+        store.select("lite")
+        XCTAssertFalse(store.speechLanguages.contains(.romanUrdu))
+        XCTAssertEqual(store.speechLanguage, .auto)
+    }
 }

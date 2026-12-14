@@ -151,7 +151,8 @@ final class AppState {
             let transcript = try await engine.transcribe(
                 clipURL: source,
                 durationMs: project.durationMs,
-                folder: folder
+                folder: folder,
+                language: models.speechLanguage
             ) { _ in }
             var updated = project
             updated.phrases = transcript.phrases
@@ -313,6 +314,7 @@ final class AppState {
         path = [.transcribing]
         let previous = transcribeTask
         previous?.cancel()
+        let language = models.speechLanguage
         transcribeTask = Task { [weak self] in
             // The engine runs one transcription at a time; let a cancelled run unwind first.
             await previous?.value
@@ -325,7 +327,8 @@ final class AppState {
                 let transcript = try await self.engine.transcribe(
                     clipURL: source,
                     durationMs: project.durationMs,
-                    folder: folder
+                    folder: folder,
+                    language: language
                 ) { value in
                     Task { @MainActor in
                         guard self.operationToken == token else { return }

@@ -31,6 +31,8 @@ struct SettingsView: View {
                             SettingsDivider()
                             variantRow
                             SettingsDivider()
+                            languageRow
+                            SettingsDivider()
                             wifiRow
                         } footer: {
                             Text("Turbo is more accurate. Lite is faster on older iPhones.")
@@ -145,6 +147,20 @@ struct SettingsView: View {
                 selection: Binding(get: { store.variantID }, set: { store.select($0) })
             )
             .frame(width: 150)
+        }
+    }
+
+    private var languageRow: some View {
+        SettingsRow(icon: "globe", title: "Language") {
+            Picker("Language", selection: Binding(get: { store.speechLanguage }, set: { store.speechLanguage = $0 })) {
+                ForEach(store.speechLanguages) { language in
+                    Text(language.title).tag(language)
+                }
+            }
+            .pickerStyle(.menu)
+            .labelsHidden()
+            .tint(Ink.muted)
+            .fixedSize()
         }
     }
 

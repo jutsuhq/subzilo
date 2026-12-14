@@ -61,6 +61,9 @@ final class ModelStore {
     var wifiOnly: Bool {
         didSet { defaults.set(wifiOnly, forKey: Keys.wifiOnly) }
     }
+    var speechLanguage: SpeechLanguage {
+        didSet { defaults.set(speechLanguage.id, forKey: Keys.speechLanguage) }
+    }
 
     private let fm = FileManager.default
     private let defaults = UserDefaults.standard
@@ -76,6 +79,7 @@ final class ModelStore {
     private enum Keys {
         static let variant = "subzilo.modelVariant"
         static let wifiOnly = "subzilo.wifiOnly"
+        static let speechLanguage = "subzilo.speechLanguage"
     }
 
     init() {
@@ -87,8 +91,14 @@ final class ModelStore {
         try? fm.createDirectory(at: downloadsRoot, withIntermediateDirectories: true)
         variantID = defaults.string(forKey: Keys.variant) ?? "turbo"
         wifiOnly = defaults.object(forKey: Keys.wifiOnly) as? Bool ?? true
+        speechLanguage = SpeechLanguage(id: defaults.string(forKey: Keys.speechLanguage) ?? SpeechLanguage.auto.id)
         manifest = Self.loadManifest()
         refresh()
+    }
+
+    /// Lite writes Hindi in Urdu script rather than Devanagari, so Roman Urdu would come out unconverted.
+    var speechLanguages: [SpeechLanguage] {
+        variantID == "lite" ? SpeechLanguage.all.filter { $0 != .romanUrdu } : SpeechLanguage.all
     }
 
     var variant: ModelVariant? {
@@ -115,6 +125,7 @@ final class ModelStore {
         guard phase != .downloading, phase != .verifying else { return }
         variantID = id
         defaults.set(id, forKey: Keys.variant)
+        if !speechLanguages.contains(speechLanguage) { speechLanguage = .auto }
         refresh()
     }
 
